@@ -1,8 +1,11 @@
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/empiricompany/maho-theme-kit.svg)](https://packagist.org/packages/empiricompany/maho-theme-kit)
-[![Total Downloads](https://img.shields.io/packagist/dt/empiricompany/maho-theme-kit.svg)](https://packagist.org/packages/empiricompany/maho-theme-kit)
-[![License](https://img.shields.io/packagist/l/empiricompany/maho-theme-kit.svg)](LICENSE.txt)
-
 # Maho Theme Kit
+
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/empiricompany/maho-theme-kit.svg?style=flat-square)](https://packagist.org/packages/empiricompany/maho-theme-kit)
+[![Total Downloads](https://img.shields.io/packagist/dt/empiricompany/maho-theme-kit.svg?style=flat-square)](https://packagist.org/packages/empiricompany/maho-theme-kit)
+![Maho Commerce](https://img.shields.io/badge/Maho_Commerce-module-orange)
+![License](https://img.shields.io/badge/license-OSL--3.0-blue)
+![PHP](https://img.shields.io/badge/php-%3E%3D8.5-8892BF)
+![PHPStan Level](https://img.shields.io/badge/PHPStan-level%208-brightgreen)
 
 Development module for Maho storefront themes (`type: maho-module`). Install it
 in the project's `require-dev`: it provides the `--pack` build extension and a

@@ -35,6 +35,9 @@ class Empiricompany_ThemeKit_PreviewController extends Mage_Core_Controller_Fron
         $head = $this->getLayout()->getBlock('head');
         if ($head instanceof Mage_Page_Block_Html_Head) {
             $head->setTitle($this->__('Theme Kit UI Preview'));
+            $head->setDescription($this->__('UI elements preview rendered with the active storefront theme.'));
+            $head->setKeywords($this->__('theme, ui, preview'));
+            $head->setRobots('noindex, nofollow');
         }
 
         $this->renderLayout();

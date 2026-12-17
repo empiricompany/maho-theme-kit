@@ -171,29 +171,52 @@ organizes spacing and rows; component styling and tokens come from the theme.
 
 ### Preview images
 
-Screenshots of `/default/theme-kit-dev` with the default theme. Upload the
-images to GitHub and replace each placeholder URL with the uploaded image URL.
+Screenshots of `/default-fr/theme-kit-dev` with the base `default` theme.
+Upload the images to GitHub and replace each placeholder URL with the uploaded
+image URL.
 
-<!-- Upload preview-default-overview.png -->
-<img width="1425" height="1795" alt="preview-default-overview" src="https://github.com/user-attachments/assets/dc4c03a1-36b2-4beb-a87a-3d5e2f25338a" />
-
-<!-- Upload preview-default-cart.png -->
-<img width="1425" height="973" alt="preview-default-cart" src="https://github.com/user-attachments/assets/56b881c3-c967-43f0-bd99-2fb4209ff826" />
-
-<!-- Upload preview-default-forms.png -->
-<img width="1425" height="1075" alt="preview-default-forms" src="https://github.com/user-attachments/assets/1dbd75a6-db81-43f4-8a9e-aba1642c0999" />
-
-<!-- Upload preview-default-alerts.png -->
-<img width="1425" height="1020" alt="preview-default-alerts" src="https://github.com/user-attachments/assets/7feecb7b-330c-4ef2-9b4e-f902215bf40d" />
-
-<!-- Upload preview-default-commerce.png -->
-<img width="1425" height="1292" alt="preview-default-commerce" src="https://github.com/user-attachments/assets/74d1f9a8-c8a3-4237-89ea-60b08feed4d9" />
-
-<!-- Upload preview-default-product.png -->
-<img width="1425" height="1464" alt="preview-default-product" src="https://github.com/user-attachments/assets/d77bde07-8566-47bd-b0be-7342b02e4519" />
-
-<!-- Upload preview-default-editor.png -->
-<img width="1425" height="2028" alt="preview-default-editor" src="https://github.com/user-attachments/assets/165f1c52-2726-4c4b-8935-2a3df563fde5" />
+<table>
+    <tr>
+        <td width="50%" valign="top">
+            <!-- Upload preview-default-fr-overview.png -->
+            <img src="REPLACE_WITH_OVERVIEW_IMAGE_URL" alt="Theme Kit preview: overview">
+        </td>
+        <td width="50%" valign="top">
+            <!-- Upload preview-default-fr-cart.png -->
+            <img src="REPLACE_WITH_CART_IMAGE_URL" alt="Theme Kit preview: cart">
+        </td>
+    </tr>
+    <tr>
+        <td width="50%" valign="top">
+            <!-- Upload preview-default-fr-forms.png -->
+            <img src="REPLACE_WITH_FORMS_IMAGE_URL" alt="Theme Kit preview: forms">
+        </td>
+        <td width="50%" valign="top">
+            <!-- Upload preview-default-fr-alerts.png -->
+            <img src="REPLACE_WITH_ALERTS_IMAGE_URL" alt="Theme Kit preview: alerts">
+        </td>
+    </tr>
+    <tr>
+        <td width="50%" valign="top">
+            <!-- Upload preview-default-fr-commerce.png -->
+            <img src="REPLACE_WITH_COMMERCE_IMAGE_URL" alt="Theme Kit preview: commerce">
+        </td>
+        <td width="50%" valign="top">
+            <!-- Upload preview-default-fr-product.png -->
+            <img src="REPLACE_WITH_PRODUCT_IMAGE_URL" alt="Theme Kit preview: product options, reviews and orders">
+        </td>
+    </tr>
+    <tr>
+        <td width="50%" valign="top">
+            <!-- Upload preview-default-fr-editor.png -->
+            <img src="REPLACE_WITH_EDITOR_IMAGE_URL" alt="Theme Kit preview: editor components">
+        </td>
+        <td width="50%" valign="top">
+            <!-- Upload preview-default-fr-navigation.png -->
+            <img src="REPLACE_WITH_NAVIGATION_IMAGE_URL" alt="Theme Kit preview: navigation">
+        </td>
+    </tr>
+</table>
 
 ## Tooling
 

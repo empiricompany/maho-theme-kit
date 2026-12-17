@@ -1,0 +1,87 @@
+/*
+ * Layout shell of the Theme Kit preview page only: page padding, section
+ * rhythm and simple rows/stacks so the examples can be looked at one by one.
+ * Every component keeps its own base theme classes and tokens; no palette,
+ * typography recipe or component style is defined here.
+ *
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-License-Identifier: OSL-3.0
+ */
+
+.theme-kit-preview {
+    display: grid;
+    gap: 2rem;
+    max-width: 86rem;
+    margin-inline: auto;
+    padding: 2rem 1rem;
+}
+
+.theme-kit-preview__header {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.theme-kit-preview__header h1 {
+    margin: 0;
+    font-family: var(--font-title, var(--font-display));
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.15;
+}
+
+.theme-kit-preview__header p {
+    margin: 0;
+}
+
+.theme-kit-preview__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding-block: 0.75rem;
+    border-block: 1px solid var(--color-line);
+    font-size: 0.875rem;
+}
+
+.theme-kit-preview__nav a {
+    color: inherit;
+}
+
+.theme-kit-preview__section {
+    display: grid;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.theme-kit-preview__section > h2 {
+    margin: 0;
+    font-family: var(--font-title, var(--font-display));
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.theme-kit-preview__section > h3 {
+    margin: 0.75rem 0 0;
+    font-size: 1rem;
+}
+
+.theme-kit-preview__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.theme-kit-preview__stack {
+    display: grid;
+    gap: 0.625rem;
+}
+
+.theme-kit-preview__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+    align-items: start;
+}
+
+.theme-kit-preview__block {
+    min-width: 0;
+}

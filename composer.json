@@ -1,6 +1,6 @@
 {
     "name": "empiricompany/maho-theme-kit",
-    "description": "Template for Maho frontend theme packages (type maho-module): scaffolding, tooling, CI and a dev:frontend:theme:build --pack extension.",
+    "description": "Developer module for Maho storefront themes: the /theme-kit-dev UI preview and the dev:frontend:theme:build --pack extension, installed in require-dev only.",
     "license": "OSL-3.0",
     "type": "maho-module",
     "require": {

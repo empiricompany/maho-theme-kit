@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!--
+SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+SPDX-License-Identifier: OSL-3.0
+-->
+<config>
+    <modules>
+        <Empiricompany_ThemeKit>
+            <version>1.0.0</version>
+        </Empiricompany_ThemeKit>
+    </modules>
+
+    <global>
+        <blocks>
+            <theme_kit>
+                <class>Empiricompany_ThemeKit_Block</class>
+            </theme_kit>
+        </blocks>
+    </global>
+
+    <frontend>
+        <layout>
+            <updates>
+                <theme_kit_dev>
+                    <file>theme_kit_dev.xml</file>
+                </theme_kit_dev>
+            </updates>
+        </layout>
+    </frontend>
+</config>

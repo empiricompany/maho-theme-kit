@@ -1,106 +1,63 @@
 # Maho Theme Kit
 
-![Maho Commerce](https://img.shields.io/badge/Maho_Commerce-theme_kit-orange)
-![License](https://img.shields.io/badge/license-OSL--3.0-blue)
-![PHP](https://img.shields.io/badge/php-%3E%3D8.5-8892BF)
-![PHPStan Level](https://img.shields.io/badge/PHPStan-level%208-brightgreen)
+Development module for Maho storefront themes (`type: maho-module`). Install it
+in the project's `require-dev`: it provides the `--pack` build extension and a
+developer preview page of the storefront UI elements, and it is meant to be
+absent from production installs (`composer install --no-dev`).
 
-**Template for Maho frontend theme packages** (`type: maho-module`). It ships the
-tooling, the CI gates and an extension of the `dev:frontend:theme:build` CLI
-command that adds a `--pack` flag — then you drop a theme into it and ship it.
+It is no longer a template repository to clone for new themes: the theme
+package contains only design and assets.
 
-A package built from this kit carries a theme (its `etc/theme.xml`, templates,
-layouts, locales) under `app/design/frontend/<package>/<theme>/**` and its assets
-under `public/skin/frontend/<package>/<theme>/**`, exactly where the Maho
-composer plugin publishes them.
+## Install
 
-## Repository layout
-
-```
-maho-theme-kit/
-├── .github/                       # CI gates (composer validate, lint, phpstan, syntax)
-├── .editorconfig .gitattributes .gitignore
-├── .php-cs-fixer.php .phpstan.dist.neon rector.php
-├── composer.json
-├── LICENSE.txt
-├── README.md
-└── lib/
-    └── MahoCLI/
-        └── Commands/
-            ├── ThemeAssetsTrait.php
-            └── ThemeBuildPack.php   # dev:frontend:theme:build, extended with --pack
-```
-
-The `app/design/**` and `public/skin/**` trees are **not** in the kit: they are
-the theme you add when you generate a package.
-
-## How the pieces resolve
-
-- **Design** (`app/design/**`) is resolved **live from the package**: composer
-  installs it from the `localdev/*` path repository as a symlink, so an edit in
-  the package is served immediately — no build, no copy.
-- **Assets** (`public/skin/**`) are copied **into the project's `public/` tree**
-  by the Maho composer plugin on every `composer install/update` (no pruning).
-  The storefront serves them from `public/`, not from the package.
-
-## Development workflow
-
-You edit the assets **in the project's published tree** (a real directory), where
-the native `dev:frontend:theme:build --watch` works, and copy them back into the
-package with `--pack` when the change is ready.
+In the project that develops the theme, with a path repository for local
+checkouts:
 
 ```bash
-# 1. assets: edit + live rebuild, in the project's public/ tree
-./vendor/bin/harbor maho dev:frontend:theme:build --theme lightclean/default --watch
-
-# 2. design: edit in the package, served live
-#    localdev/<package>/app/design/frontend/<package>/<theme>/...
-
-# 3. before committing / a release: minified build, then copy back into the package
-./vendor/bin/harbor maho dev:frontend:theme:build --theme lightclean/default --pack
+composer require --dev empiricompany/maho-theme-kit:@dev
+./vendor/bin/harbor maho cache:flush
 ```
 
-`--watch --pack` rebuilds **and** copies on every change (one command, one
-terminal):
+## UI preview page
 
-```bash
-./vendor/bin/harbor maho dev:frontend:theme:build --theme lightclean/default --watch --pack
+The module registers a single-store view route, available on every store view
+at:
+
+```
+https://<store>/<store-code>/theme-kit-dev
 ```
 
-> **Finish with a plain `build --pack` before committing.** The watch build emits
-> an **unminified** bundle, while the committed `css/styles.css` is the
-> **minified** release build: `--watch --pack` keeps replacing it with a debug
-> bundle until you run a plain (minified) `build --pack`.
+The page uses the empty page layout (`page/empty.phtml`, no header and footer)
+and renders base theme samples with their public classes: typography, buttons,
+CTAs, cart rows, forms, alerts, price boxes, product card and editor components
+(slideshow, product carousel, FAQ/accordion, tabs, columns). Messages,
+breadcrumbs and pager are rendered by the real core blocks and templates
+resolved for the active theme, so theme overrides are reflected. A layout-only
+module stylesheet (`skin/frontend/base/default/css/theme-kit-preview.css`) only
+organizes spacing and rows; component styling and tokens come from the theme.
 
-> **Order matters**: `composer install/update` re-copies the package's `public/`
-> into the project, **overwriting** the project copies. Run `build --pack` before
-> any `composer install/update`, or accept the overwrite.
-
-### Why not symlink the assets?
-
-Symlinking `public/skin/frontend/<pkg>/<theme>` to the package looks appealing
-(one physical copy) but **breaks `--watch`**: Tailwind v4 watches the *realpath*
-of the source directory yet matches change events against the *path as given*, so
-with a symlinked theme it rebuilds but keeps re-emitting the initial snapshot.
-Resolving the input to its realpath is not a fix either: the theme's relative
-`@import "../../../base/default/src/tailwind.css"` then resolves inside the
-package, where the parent engine does not exist. Working directly in the
-published `public/` tree keeps both the imports and the watcher correct.
+- **Access:** only the IP addresses listed in **Sviluppatore / Developer Client
+  Restrictions** (`dev/restrict/allow_ips`). The core helper
+  `Mage::helper('core')->isDevAllowed()` allows everyone when the list is empty.
+- **Headers:** `X-Robots-Tag: noindex, nofollow`; `GET` only.
+- **Production:** with the package absent (`--no-dev`) the route, controller and
+  layout update do not exist.
 
 ## `dev:frontend:theme:build --pack`
 
-The command is the **core** `dev:frontend:theme:build`, re-registered by this
-package: the package command is discovered after the core ones, so Symfony
-replaces it by name. It only **adds** a `--pack` flag — there is no patch to the
-Maho core, and without `--pack` the behaviour is identical to the core command.
+The module re-registers the **core** `dev:frontend:theme:build` command (the
+package command is discovered after the core ones, so Symfony replaces it) and
+adds a `--pack` flag. Without `--pack`, the behaviour is identical to the core.
+This is the only copy of the extension: theme packages no longer ship
+`lib/MahoCLI/Commands` (the old copied mode is deprecated).
 
 | Option | Effect |
 |---|---|
 | `--pack` | after the build (or after **every** rebuild with `--watch`) copy the published assets back into the package and prune the removed files |
-| `--theme <pkg>/<theme>` | limit the build to one theme (core option, forwarded) |
-| `--watch` | rebuild on change (core option) |
-| `--map` | inline source map (core option) |
-| `--no-content` | do not compile the classes of the content into the copy that the store serves (core option, forwarded) |
+| `--theme <pkg>/<theme>` | limit the build to one theme |
+| `--watch` | rebuild on change |
+| `--map` | inline source map |
+| `--no-content` | do not compile the classes of the content into the copy that the store serves |
 
 `--no-content` is forwarded only when the installed Maho declares it, that is
 when its `dev:frontend:theme:build` also runs the content build. On an older
@@ -108,7 +65,7 @@ Maho the command has nothing to skip, so the option is accepted and prints a
 line that it has no effect.
 
 The copy prints **every file** it copies or removes, with its **real destination**
-inside the package, so you can see exactly what changed and where:
+inside the package:
 
 ```
  copied   localdev/maho-lightclean-theme/public/skin/frontend/lightclean/default/css/styles.css
@@ -117,17 +74,43 @@ inside the package, so you can see exactly what changed and where:
  [OK] Packed: 1 file(s) copied, 1 removed.
 ```
 
-Packages installed as a **vendor copy** (a distribution under `vendor/`, not a
-development checkout) are **skipped**: packing into `vendor/` would be pointless,
+A package installed as a **vendor copy** (a distribution under `vendor/`, not a
+development checkout) is **skipped**: packing into `vendor/` would be pointless,
 since the next `composer install/update` rebuilds it.
 
-It covers every directory the Maho composer plugin publishes, for the theme
+It covers every directory the Maho composer plugin publishes for the theme
 leaf: `public/skin/frontend/<pkg>/<theme>` and `public/js/frontend/<pkg>/<theme>`
 (from `public/**`, `skin/**` and `js/**`).
 
+> Symlinking the assets (instead of developing in `public/`) is deliberately not
+> used: Tailwind v4's `--watch` watches realpaths but matches against the paths
+> as given, so a symlinked theme rebuilds without reflecting changes; and passing
+> the realpath as input breaks the relative `@import` of the `base/default`
+> engine. Editing the published, real directory keeps both working.
+
+## Structure
+
+```
+maho-theme-kit/
+├── app/
+│   ├── etc/modules/Empiricompany_ThemeKit.xml
+│   └── code/community/Empiricompany/ThemeKit/
+│       ├── etc/config.xml
+│       ├── Block/Preview.php                   # real messages/breadcrumbs/pager blocks
+│       └── controllers/PreviewController.php   # GET /theme-kit-dev
+├── app/design/frontend/base/default/
+│   ├── layout/theme_kit_dev.xml                # empty page layout, adds preview CSS
+│   └── template/theme-kit/preview.phtml        # base theme + editor samples
+├── skin/frontend/base/default/css/
+│   └── theme-kit-preview.css                   # layout shell only (rows/spacing)
+└── lib/MahoCLI/Commands/
+    ├── ThemeBuildPack.php                      # dev:frontend:theme:build + --pack
+    └── ThemeAssetsTrait.php
+```
+
 ## Tooling
 
-The standard Maho package gates (same as the module template):
+The standard Maho package gates:
 
 - **PHPStan** (level 8) — `vendor/bin/phpstan analyze`
 - **Rector** (dry-run) — `vendor/bin/rector --dry-run`
@@ -135,26 +118,11 @@ The standard Maho package gates (same as the module template):
 - **Composer validate**, **PHP/XML syntax**, **line endings** — on CI
 
 ```bash
-./vendor/bin/harbor composer --working-dir=localdev/<package> check
+./vendor/bin/harbor composer --working-dir=localdev/maho-theme-kit check
 ```
 
 ## Requirements
 
 - PHP >= 8.5
 - Maho Commerce
-
----
-
-## Using this template
-
-When you create a new repository from this template:
-
-1. **Rename placeholders** — find/replace `maho-theme-kit` and the placeholders in
-   `composer.json` (`name`, `description`) and in this README (title, pitch,
-   install command).
-2. **Add your theme** under `app/design/frontend/<package>/<theme>/` and
-   `public/skin/frontend/<package>/<theme>/` (see above).
-3. **Update the badges** if you want CI status badges (the four static badges
-   above are the org standard).
-4. **Replace this section** of the README with the real theme docs once you have
-   shipped something.
+- The development project's `require-dev` (not production)

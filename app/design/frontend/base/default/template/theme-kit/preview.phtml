@@ -1,0 +1,1072 @@
+<?php
+/**
+ * Developer preview of the storefront UI elements, rendered with the active theme.
+ *
+ * Static single page without header and footer (page/empty.phtml): every sample
+ * uses the public classes of the base theme. Messages, breadcrumbs and pager
+ * are rendered from the real core blocks and templates resolved for the active
+ * theme, so theme overrides are reflected. Add a sample by adding markup to its
+ * section and a link to the section nav.
+ *
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-License-Identifier: OSL-3.0
+ * @package Empiricompany_ThemeKit
+ */
+
+/** @var Empiricompany_ThemeKit_Block_Preview $this */
+/** @var Mage_Core_Helper_Data $_coreHelper */
+$_coreHelper = Mage::helper('core');
+/** @var Mage_Rating_Helper_Data $_ratingHelper */
+$_ratingHelper = Mage::helper('rating');
+$_formatPrice = static fn(float $amount): string => (string) $_coreHelper->formatPrice($amount, false);
+$_store = Mage::app()->getStore();
+$_design = Mage::getDesign();
+$_placeholder = Mage::getDesign()->getSkinUrl('images/catalog/product/placeholder.svg');
+$_swatch = static function (string $fill): string {
+    $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">'
+        . '<rect width="44" height="44" fill="' . $fill . '"/></svg>';
+    return 'data:image/svg+xml,' . rawurlencode($svg);
+};
+$_slide = static function (string $label, string $fill): string {
+    $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420">'
+        . '<rect width="1200" height="420" fill="' . $fill . '"/>'
+        . '<text x="64" y="240" font-family="sans-serif" font-size="64" fill="#374151">' . htmlspecialchars($label, ENT_QUOTES) . '</text>'
+        . '</svg>';
+    return 'data:image/svg+xml,' . rawurlencode($svg);
+};
+/** @var list<array{name: string, price: float, old_price?: float, discount?: int}> $_carouselProducts */
+$_carouselProducts = [
+    ['name' => 'Demo product 1', 'price' => 24.00],
+    ['name' => 'Demo product 2', 'price' => 32.00, 'old_price' => 40.00, 'discount' => 20],
+    ['name' => 'Demo product 3', 'price' => 18.50],
+    ['name' => 'Demo product 4', 'price' => 45.00],
+    ['name' => 'Demo product 5', 'price' => 29.90, 'old_price' => 39.90, 'discount' => 25],
+    ['name' => 'Demo product 6', 'price' => 39.00],
+    ['name' => 'Demo product 7', 'price' => 22.50],
+    ['name' => 'Demo product 8', 'price' => 54.00],
+    ['name' => 'Demo product 9', 'price' => 27.00, 'old_price' => 36.00, 'discount' => 25],
+    ['name' => 'Demo product 10', 'price' => 36.90],
+    ['name' => 'Demo product 11', 'price' => 19.90],
+    ['name' => 'Demo product 12', 'price' => 41.00],
+    ['name' => 'Demo product 13', 'price' => 33.50],
+    ['name' => 'Demo product 14', 'price' => 28.00, 'old_price' => 35.00, 'discount' => 20],
+    ['name' => 'Demo product 15', 'price' => 47.50],
+    ['name' => 'Demo product 16', 'price' => 21.00],
+];
+?>
+<div class="theme-kit-preview">
+    <header class="theme-kit-preview__header">
+        <h1><?= $this->__('Storefront UI elements') ?></h1>
+        <p>
+            <?= $this->__('Developer preview rendered with the active theme classes, outside header, footer and CMS content wrapper.') ?>
+            <br>
+            <strong><?= $this->__('Store') ?>:</strong> <?= $this->escapeHtml($_store->getCode()) ?>
+            |
+            <strong><?= $this->__('Theme') ?>:</strong> <?= $this->escapeHtml($_design->getPackageName() . '/' . $_design->getTheme('skin')) ?>
+        </p>
+    </header>
+
+    <nav class="theme-kit-preview__nav" aria-label="<?= $this->quoteEscape($this->__('Component sections')) ?>">
+        <a href="#typography"><?= $this->__('Typography') ?></a>
+        <a href="#buttons"><?= $this->__('Buttons') ?></a>
+        <a href="#cta"><?= $this->__('CTA') ?></a>
+        <a href="#cart"><?= $this->__('Cart') ?></a>
+        <a href="#forms"><?= $this->__('Forms') ?></a>
+        <a href="#alerts"><?= $this->__('Alerts') ?></a>
+        <a href="#commerce"><?= $this->__('Commerce') ?></a>
+        <a href="#options"><?= $this->__('Product options') ?></a>
+        <a href="#reviews"><?= $this->__('Reviews') ?></a>
+        <a href="#orders"><?= $this->__('Orders') ?></a>
+        <a href="#menu"><?= $this->__('Menu') ?></a>
+        <a href="#editor"><?= $this->__('Editor components') ?></a>
+        <a href="#navigation"><?= $this->__('Navigation') ?></a>
+    </nav>
+
+    <section id="typography" class="theme-kit-preview__section" aria-labelledby="tk-typography-title">
+        <h2 id="tk-typography-title"><?= $this->__('Typography') ?></h2>
+
+        <h3><?= $this->__('CMS content typography') ?></h3>
+        <div class="std">
+            <h1><?= $this->__('Heading 1') ?></h1>
+            <h2><?= $this->__('Heading 2') ?></h2>
+            <h3><?= $this->__('Heading 3') ?></h3>
+            <h4><?= $this->__('Heading 4') ?></h4>
+            <h5><?= $this->__('Heading 5') ?></h5>
+            <h6><?= $this->__('Heading 6') ?></h6>
+
+            <p>
+                <?= $this->__('Body copy uses the active theme typeface and color. A paragraph can contain inline elements such as') ?>
+                <strong><?= $this->__('strong') ?></strong>,
+                <em><?= $this->__('emphasis') ?></em>,
+                <a href="#typography"><?= $this->__('a link') ?></a>,
+                <code><?= $this->__('inline code') ?></code>,
+                <del><?= $this->__('deleted text') ?></del>,
+                <ins><?= $this->__('inserted text') ?></ins>
+                <?= $this->__('and') ?> <kbd>Ctrl</kbd>
+                <?= $this->__('shortcuts.') ?>
+            </p>
+            <p><small><?= $this->__('Small print for secondary details and legal notes.') ?></small></p>
+
+            <h3><?= $this->__('Lists') ?></h3>
+            <ul>
+                <li><?= $this->__('Bulleted list item one') ?></li>
+                <li><?= $this->__('Bulleted list item two') ?></li>
+                <li><?= $this->__('Bulleted list item three') ?></li>
+            </ul>
+            <ol>
+                <li><?= $this->__('Numbered list item one') ?></li>
+                <li><?= $this->__('Numbered list item two') ?></li>
+                <li><?= $this->__('Numbered list item three') ?></li>
+            </ol>
+
+            <h3><?= $this->__('Blockquote and code block') ?></h3>
+            <blockquote>
+                <p><?= $this->__('A blockquote rendered with the CMS content typography.') ?></p>
+            </blockquote>
+            <pre><code>composer require --dev empiricompany/maho-theme-kit</code></pre>
+        </div>
+    </section>
+
+    <section id="buttons" class="theme-kit-preview__section" aria-labelledby="tk-buttons-title">
+        <h2 id="tk-buttons-title"><?= $this->__('Buttons') ?></h2>
+
+        <h3><?= $this->__('Variants') ?></h3>
+        <div class="theme-kit-preview__row">
+            <button type="button" class="btn btn-primary"><?= $this->__('Primary') ?></button>
+            <button type="button" class="btn btn-secondary"><?= $this->__('Secondary') ?></button>
+            <button type="button" class="btn btn-accent"><?= $this->__('Accent') ?></button>
+            <button type="button" class="btn btn-neutral"><?= $this->__('Neutral') ?></button>
+            <button type="button" class="btn btn-warning"><?= $this->__('Warning') ?></button>
+            <button type="button" class="btn btn-error"><?= $this->__('Error') ?></button>
+            <button type="button" class="btn btn-outline"><?= $this->__('Outline') ?></button>
+            <button type="button" class="btn btn-ghost"><?= $this->__('Ghost') ?></button>
+            <button type="button" class="btn btn-link"><?= $this->__('Link') ?></button>
+            <button type="button" class="btn btn-soft btn-primary"><?= $this->__('Soft') ?></button>
+        </div>
+
+        <h3><?= $this->__('Sizes') ?></h3>
+        <div class="theme-kit-preview__row">
+            <button type="button" class="btn btn-primary btn-xs">XS</button>
+            <button type="button" class="btn btn-primary btn-sm">SM</button>
+            <button type="button" class="btn btn-primary">MD</button>
+            <button type="button" class="btn btn-primary btn-lg">LG</button>
+            <button type="button" class="btn btn-primary btn-xl">XL</button>
+            <button type="button" class="btn btn-outline btn-wide"><?= $this->__('Wide') ?></button>
+            <a href="#forms" class="btn btn-outline"><?= $this->__('Anchor button') ?></a>
+        </div>
+
+        <h3><?= $this->__('Icons and states') ?></h3>
+        <div class="theme-kit-preview__row">
+            <button type="button" class="btn btn-primary">
+                <?= $this->getIconSvg('heart') ?>
+                <?= $this->__('With icon') ?>
+            </button>
+            <button type="button" class="btn btn-outline btn-circle" title="<?= $this->quoteEscape($this->__('Search')) ?>" aria-label="<?= $this->quoteEscape($this->__('Search')) ?>">
+                <?= $this->getIconSvg('search') ?>
+            </button>
+            <button type="button" class="btn btn-primary" disabled><?= $this->__('Disabled') ?></button>
+        </div>
+        <div class="theme-kit-preview__row">
+            <button type="button" class="btn btn-primary btn-block"><?= $this->__('Block button') ?></button>
+        </div>
+    </section>
+
+    <section id="cta" class="theme-kit-preview__section" aria-labelledby="tk-cta-title">
+        <h2 id="tk-cta-title"><?= $this->__('Calls to action') ?></h2>
+
+        <h3><?= $this->__('Purchase actions') ?></h3>
+        <div class="theme-kit-preview__row">
+            <label for="tk-demo-cta-qty"><?= $this->__('Qty') ?></label>
+            <input type="number" id="tk-demo-cta-qty" class="input-text qty" value="1" min="1" inputmode="numeric">
+            <button type="button" class="button btn-cart"><?= $this->__('Add to Cart') ?></button>
+        </div>
+
+        <h3><?= $this->__('Promotional banner') ?></h3>
+        <div class="theme-kit-preview__stack">
+            <p>
+                <strong><?= $this->__('Free shipping this week') ?>.</strong>
+                <?= $this->__('A primary action paired with a quiet secondary link.') ?>
+            </p>
+            <div class="theme-kit-preview__row">
+                <a href="#commerce" class="button"><?= $this->__('Shop now') ?></a>
+                <a href="#alerts" class="btn btn-outline"><?= $this->__('Learn more') ?></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="cart" class="theme-kit-preview__section" aria-labelledby="tk-cart-title">
+        <h2 id="tk-cart-title"><?= $this->__('Cart') ?></h2>
+
+        <h3><?= $this->__('Mini cart item') ?></h3>
+        <div class="theme-kit-preview__block">
+            <div class="minicart-wrapper">
+                <div id="tk-demo-minicart-error-message" class="minicart-message"></div>
+                <div id="tk-demo-minicart-success-message" class="minicart-message"></div>
+                <div class="minicart-content">
+                    <div>
+                        <ul id="tk-demo-cart-sidebar" class="mini-products-list">
+                            <li class="item">
+                                <a href="#commerce" class="product-image" title="<?= $this->quoteEscape($this->__('Demo product')) ?>">
+                                    <img src="<?= $this->quoteEscape($_placeholder) ?>" alt="<?= $this->quoteEscape($this->__('Demo product')) ?>" width="100" height="100">
+                                </a>
+                                <div class="product-details">
+                                    <p class="product-name"><a href="#commerce"><?= $this->__('Demo product') ?></a></p>
+                                    <dl class="item-options">
+                                        <dt><?= $this->__('Color') ?></dt>
+                                        <dd><?= $this->__('Black') ?></dd>
+                                    </dl>
+                                    <table class="info-wrapper">
+                                        <tbody>
+                                            <tr>
+                                                <th><?= $this->__('Price') ?></th>
+                                                <td><?= $_formatPrice(9.00) ?></td>
+                                            </tr>
+                                            <tr class="qty-wrapper">
+                                                <th><?= $this->__('Qty') ?></th>
+                                                <td>
+                                                    <input id="tk-demo-minicart-qty" class="qty cart-item-quantity input-text" value="1" aria-label="<?= $this->quoteEscape($this->__('Qty')) ?>">
+                                                    <button type="button" class="button quantity-button"><?= $this->__('OK') ?></button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="item-actions">
+                                    <a href="#forms" title="<?= $this->quoteEscape($this->__('Edit')) ?>" class="btn-edit">
+                                        <?= $this->getIconSvg('edit') ?>
+                                        <?= $this->__('Edit') ?>
+                                    </a>
+                                    <a href="#cart" title="<?= $this->quoteEscape($this->__('Remove This Item')) ?>" class="remove">
+                                        <?= $this->getIconSvg('x') ?>
+                                        <?= $this->__('Remove') ?>
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div id="tk-demo-minicart-widgets"></div>
+                    <div class="block-content">
+                        <p class="subtotal">
+                            <span class="label"><?= $this->__('Cart Subtotal:') ?></span>
+                            <?= $_formatPrice(9.00) ?>
+                        </p>
+                    </div>
+                </div>
+                <div class="minicart-actions">
+                    <ul class="checkout-types minicart">
+                        <li>
+                            <a title="<?= $this->quoteEscape($this->__('Checkout')) ?>" class="button checkout-button" href="#cart">
+                                <?= $this->__('Checkout') ?>
+                            </a>
+                        </li>
+                    </ul>
+                    <a class="cart-link" href="#cart"><?= $this->__('View Shopping Cart') ?></a>
+                </div>
+            </div>
+        </div>
+
+        <h3><?= $this->__('Totals and discount code') ?></h3>
+        <div class="theme-kit-preview__block">
+            <div class="cart-totals-wrapper">
+                <div class="cart-totals">
+                    <table id="tk-demo-totals">
+                        <col>
+                        <col width="1">
+                        <tfoot>
+                            <tr>
+                                <td><strong><?= $this->__('Grand Total') ?></strong></td>
+                                <td><strong><?= $_formatPrice(9.00) ?></strong></td>
+                            </tr>
+                        </tfoot>
+                        <tbody>
+                            <tr>
+                                <td><?= $this->__('Subtotal') ?></td>
+                                <td><?= $_formatPrice(9.00) ?></td>
+                            </tr>
+                            <tr>
+                                <td><?= $this->__('Shipping') ?></td>
+                                <td><?= $this->__('Free') ?></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <ul class="checkout-types bottom">
+                        <li>
+                            <button type="button" class="button btn-proceed-checkout btn-checkout"><?= $this->__('Proceed to Checkout') ?></button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="promo-code-form">
+                <div class="coupon-input-group">
+                    <label for="tk-demo-promo" class="visually-hidden"><?= $this->__('Enter promo code') ?></label>
+                    <input type="text" id="tk-demo-promo" class="input-text coupon-input" name="promo_code" placeholder="<?= $this->quoteEscape($this->__('Enter discount code')) ?>">
+                    <button type="button" id="tk-demo-promo-apply" title="<?= $this->quoteEscape($this->__('Apply')) ?>" class="button2 btn-apply"><?= $this->__('Apply') ?></button>
+                </div>
+                <div id="tk-demo-promo-message" class="promo-message"></div>
+            </div>
+        </div>
+
+        <h3><?= $this->__('Cart table row') ?></h3>
+        <div class="theme-kit-preview__block">
+            <form action="#" method="post" onsubmit="return false;">
+                <table id="tk-demo-cart-table" class="cart-table data-table" role="table" aria-label="<?= $this->quoteEscape($this->__('Shopping cart items')) ?>">
+                    <colgroup>
+                        <col width="1">
+                        <col width="999">
+                        <col width="1">
+                        <col width="1">
+                        <col width="1">
+                        <col width="1">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th scope="col"><span class="nobr"><?= $this->__('Product') ?></span></th>
+                            <th>&nbsp;</th>
+                            <th class="a-center cart-price-head" scope="colgroup"><span class="nobr"><?= $this->__('Price') ?></span></th>
+                            <th class="a-center" scope="col"><?= $this->__('Qty') ?></th>
+                            <th class="a-center cart-total-head" scope="colgroup"><?= $this->__('Subtotal') ?></th>
+                            <th class="a-center">&nbsp;</th>
+                        </tr>
+                    </thead>
+                    <tfoot>
+                        <tr>
+                            <td colspan="50" class="a-right cart-footer-actions">
+                                <button type="button" class="button2 btn-update"><?= $this->__('Update Shopping Cart') ?></button>
+                                <button type="button" class="button2 btn-continue"><?= $this->__('Continue Shopping') ?></button>
+                            </td>
+                        </tr>
+                    </tfoot>
+                    <tbody>
+                        <tr>
+                            <td class="product-cart-image">
+                                <a href="#commerce" class="product-image" title="<?= $this->quoteEscape($this->__('Demo product')) ?>">
+                                    <img src="<?= $this->quoteEscape($_placeholder) ?>" alt="<?= $this->quoteEscape($this->__('Demo product')) ?>" width="100" height="100">
+                                </a>
+                            </td>
+                            <td class="product-cart-info">
+                                <h2 class="product-name"><a href="#commerce"><?= $this->__('Demo product') ?></a></h2>
+                                <div class="product-cart-sku">
+                                    <span class="label"><?= $this->__('SKU') ?>:</span> DEMO-001
+                                </div>
+                                <dl>
+                                    <dt><?= $this->__('Color') ?></dt>
+                                    <dd><?= $this->__('Black') ?></dd>
+                                </dl>
+                            </td>
+                            <td class="product-cart-price" data-rwd-label="<?= $this->quoteEscape($this->__('Price')) ?>">
+                                <span class="cart-price"><span class="price"><?= $_formatPrice(9.00) ?></span></span>
+                            </td>
+                            <td class="product-cart-actions" data-rwd-label="<?= $this->quoteEscape($this->__('Qty')) ?>">
+                                <input type="text" value="1" size="4" title="<?= $this->quoteEscape($this->__('Qty')) ?>" class="input-text qty" aria-label="<?= $this->quoteEscape($this->__('Qty')) ?>">
+                                <button type="button" class="button btn-update"><?= $this->__('Update') ?></button>
+                            </td>
+                            <td class="product-cart-total" data-rwd-label="<?= $this->quoteEscape($this->__('Subtotal')) ?>">
+                                <span class="cart-price"><span class="price"><?= $_formatPrice(9.00) ?></span></span>
+                            </td>
+                            <td class="product-cart-remove">
+                                <a href="#forms" title="<?= $this->quoteEscape($this->__('Edit item parameters')) ?>">
+                                    <?= $this->getIconSvg('edit') ?>
+                                    <?= $this->__('Edit') ?>
+                                </a>
+                                <a href="#cart" title="<?= $this->quoteEscape($this->__('Remove item')) ?>">
+                                    <?= $this->getIconSvg('x') ?>
+                                    <?= $this->__('Remove') ?>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </form>
+        </div>
+    </section>
+
+    <section id="forms" class="theme-kit-preview__section" aria-labelledby="tk-forms-title">
+        <h2 id="tk-forms-title"><?= $this->__('Forms and inputs') ?></h2>
+
+        <h3><?= $this->__('Form fields') ?></h3>
+        <div class="theme-kit-preview__block">
+            <form action="#" method="get" onsubmit="return false;" class="scaffold-form">
+                <div class="fieldset">
+                    <h2 class="legend"><?= $this->__('Account details') ?></h2>
+                    <ul class="form-list">
+                        <li>
+                            <label for="tk-demo-name" class="required"><?= $this->__('Full name') ?> <em>*</em></label>
+                            <div class="input-box">
+                                <input type="text" id="tk-demo-name" name="name" class="input-text required-entry" value="Luca Bianchi" autocomplete="name">
+                            </div>
+                        </li>
+                        <li>
+                            <label for="tk-demo-email" class="required"><?= $this->__('Email address') ?> <em>*</em></label>
+                            <div class="input-box">
+                                <input type="email" id="tk-demo-email" name="email" class="input-text validate-email validation-failed" value="invalid@" aria-invalid="true" aria-describedby="tk-demo-email-error">
+                                <div id="tk-demo-email-error" class="validation-advice"><?= $this->__('Please enter a valid email address.') ?></div>
+                            </div>
+                        </li>
+                        <li>
+                            <label for="tk-demo-password"><?= $this->__('Password') ?></label>
+                            <div class="input-box">
+                                <input type="password" id="tk-demo-password" name="password" class="input-text" value="secret" autocomplete="new-password">
+                            </div>
+                        </li>
+                        <li>
+                            <label for="tk-demo-country"><?= $this->__('Country') ?></label>
+                            <div class="input-box">
+                                <select id="tk-demo-country" name="country" class="select">
+                                    <option value=""><?= $this->__('Please select a country') ?></option>
+                                    <option value="IT" selected><?= $this->__('Italy') ?></option>
+                                    <option value="DE"><?= $this->__('Germany') ?></option>
+                                </select>
+                            </div>
+                        </li>
+                        <li>
+                            <label for="tk-demo-comment"><?= $this->__('Comment') ?></label>
+                            <div class="input-box">
+                                <textarea id="tk-demo-comment" name="comment" class="textarea" rows="3" placeholder="<?= $this->quoteEscape($this->__('Write a message...')) ?>"></textarea>
+                            </div>
+                        </li>
+                        <li class="control">
+                            <input type="checkbox" id="tk-demo-newsletter" name="newsletter" class="checkbox" checked>
+                            <label for="tk-demo-newsletter"><?= $this->__('Sign up for the newsletter') ?></label>
+                        </li>
+                        <li class="control">
+                            <input type="radio" id="tk-demo-radio-1" name="tk-demo-radio" class="radio" checked>
+                            <label for="tk-demo-radio-1"><?= $this->__('Option one') ?></label>
+                            <input type="radio" id="tk-demo-radio-2" name="tk-demo-radio" class="radio">
+                            <label for="tk-demo-radio-2"><?= $this->__('Option two') ?></label>
+                        </li>
+                        <li>
+                            <label for="tk-demo-qty-field"><?= $this->__('Quantity') ?></label>
+                            <div class="input-box">
+                                <input type="number" id="tk-demo-qty-field" name="qty" class="input-text qty" value="2" min="1">
+                            </div>
+                        </li>
+                        <li>
+                            <label for="tk-demo-disabled"><?= $this->__('Disabled field') ?></label>
+                            <div class="input-box">
+                                <input type="text" id="tk-demo-disabled" name="disabled" class="input-text" value="<?= $this->quoteEscape($this->__('Not editable')) ?>" disabled>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="buttons-set">
+                    <button type="submit" title="<?= $this->quoteEscape($this->__('Submit')) ?>" class="button"><?= $this->__('Submit') ?></button>
+                    <button type="button" class="btn btn-outline"><?= $this->__('Cancel') ?></button>
+                    <a href="#forms" class="link"><?= $this->__('Text link') ?></a>
+                </div>
+            </form>
+        </div>
+
+        <h3><?= $this->__('Search') ?></h3>
+        <div class="theme-kit-preview__row">
+            <label for="tk-demo-search" class="visually-hidden"><?= $this->__('Search') ?></label>
+            <input type="search" id="tk-demo-search" class="input-text" placeholder="<?= $this->quoteEscape($this->__('Search entire store here...')) ?>">
+            <button type="button" class="btn btn-primary btn-circle" title="<?= $this->quoteEscape($this->__('Search')) ?>" aria-label="<?= $this->quoteEscape($this->__('Search')) ?>">
+                <?= $this->getIconSvg('search') ?>
+            </button>
+        </div>
+    </section>
+
+    <section id="alerts" class="theme-kit-preview__section" aria-labelledby="tk-alerts-title">
+        <h2 id="tk-alerts-title"><?= $this->__('Alerts and messages') ?></h2>
+
+        <h3><?= $this->__('Soft alerts') ?></h3>
+        <div class="theme-kit-preview__stack">
+            <div role="status" class="alert alert-info alert-soft">
+                <?= $this->getIconSvg('info-circle') ?>
+                <span><?= $this->__('Your order is on its way.') ?></span>
+            </div>
+            <div role="status" class="alert alert-success alert-soft">
+                <?= $this->getIconSvg('circle-check') ?>
+                <span><?= $this->__('Changes saved successfully.') ?></span>
+            </div>
+            <div role="status" class="alert alert-warning alert-soft">
+                <?= $this->getIconSvg('alert-triangle') ?>
+                <span><?= $this->__('Our terms and conditions changed.') ?></span>
+            </div>
+            <div role="alert" class="alert alert-error alert-soft">
+                <?= $this->getIconSvg('alert-circle') ?>
+                <span><?= $this->__('Payment failed. Check your card.') ?></span>
+            </div>
+        </div>
+
+        <h3><?= $this->__('Solid alerts') ?></h3>
+        <div class="theme-kit-preview__stack">
+            <div role="status" class="alert alert-info">
+                <?= $this->getIconSvg('info-circle') ?>
+                <span><?= $this->__('Your order is on its way.') ?></span>
+            </div>
+            <div role="status" class="alert alert-success">
+                <?= $this->getIconSvg('circle-check') ?>
+                <span><?= $this->__('Changes saved successfully.') ?></span>
+            </div>
+            <div role="status" class="alert alert-warning">
+                <?= $this->getIconSvg('alert-triangle') ?>
+                <span><?= $this->__('Our terms and conditions changed.') ?></span>
+            </div>
+            <div role="alert" class="alert alert-error">
+                <?= $this->getIconSvg('alert-circle') ?>
+                <span><?= $this->__('Payment failed. Check your card.') ?></span>
+            </div>
+        </div>
+
+        <h3><?= $this->__('Store messages (core messages block)') ?></h3>
+        <?= $this->getMessagesPreviewHtml() ?>
+
+        <h3><?= $this->__('Note message') ?></h3>
+        <p class="note-msg"><?= $this->__('There are no products matching the selection.') ?></p>
+    </section>
+
+    <section id="commerce" class="theme-kit-preview__section" aria-labelledby="tk-commerce-title">
+        <h2 id="tk-commerce-title"><?= $this->__('Commerce') ?></h2>
+
+        <h3><?= $this->__('Price boxes') ?></h3>
+        <div class="theme-kit-preview__stack">
+            <div class="price-box">
+                <p class="old-price">
+                    <span class="price-label"><?= $this->__('Regular Price:') ?></span>
+                    <span class="price"><?= $_formatPrice(12.00) ?></span>
+                    <span class="discount-percent"><?= $this->__('Discount') ?> -25%</span>
+                </p>
+                <p class="special-price">
+                    <span class="price-label"><?= $this->__('Special Price') ?></span>
+                    <span class="price"><?= $_formatPrice(9.00) ?></span>
+                </p>
+            </div>
+            <div class="price-box">
+                <span class="regular-price"><?= $_coreHelper->formatPrice(15.00, true) ?></span>
+            </div>
+        </div>
+
+        <h3><?= $this->__('Badges and availability') ?></h3>
+        <div class="theme-kit-preview__stack">
+            <div class="theme-kit-preview__row">
+                <span class="badge badge-primary"><?= $this->__('New') ?></span>
+                <span class="badge badge-secondary"><?= $this->__('Featured') ?></span>
+                <span class="badge badge-accent"><?= $this->__('Accent') ?></span>
+                <span class="badge badge-success"><?= $this->__('In stock') ?></span>
+                <span class="badge badge-warning"><?= $this->__('Low stock') ?></span>
+                <span class="badge badge-info"><?= $this->__('Info') ?></span>
+                <span class="badge badge-error"><?= $this->__('Sold out') ?></span>
+                <span class="badge badge-outline"><?= $this->__('Outline') ?></span>
+                <span class="badge badge-soft badge-primary"><?= $this->__('Soft') ?></span>
+            </div>
+            <p class="availability in-stock"><span><?= $this->__('In stock') ?></span></p>
+            <p class="availability out-of-stock"><span><?= $this->__('Out of stock') ?></span></p>
+        </div>
+
+        <h3><?= $this->__('Product card') ?></h3>
+        <div class="theme-kit-preview__block">
+            <div class="widget widget-products-list">
+                <div class="widget-products">
+                    <ul class="products-grid">
+                        <li class="item">
+                            <div>
+                                <a href="#commerce" class="product-image" title="<?= $this->quoteEscape($this->__('Demo product')) ?>">
+                                    <img src="<?= $this->quoteEscape($_placeholder) ?>" alt="<?= $this->quoteEscape($this->__('Demo product')) ?>" width="200" height="200">
+                                </a>
+                                <ul>
+                                    <li>
+                                        <a href="#editor" class="link-wishlist" title="<?= $this->quoteEscape($this->__('Add to Wishlist')) ?>">
+                                            <?= $this->getIconSvg('heart') ?>
+                                            <?= $this->__('Add to Wishlist') ?>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#editor" title="<?= $this->quoteEscape($this->__('Add to Compare')) ?>">
+                                            <?= $this->getIconSvg('scale') ?>
+                                            <?= $this->__('Add to Compare') ?>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-name"><a href="#commerce" title="<?= $this->quoteEscape($this->__('Demo product')) ?>"><?= $this->__('Demo product') ?></a></h3>
+                                <div class="ratings">
+                                    <?= $_ratingHelper->getStarsHtml(80) ?>
+                                    <span class="amount"><a href="#reviews"><?= $this->__('%d Review(s)', 2) ?></a></span>
+                                </div>
+                                <div class="price-box">
+                                    <p class="old-price">
+                                        <span class="price-label"><?= $this->__('Regular Price:') ?></span>
+                                        <span class="price"><?= $_formatPrice(12.00) ?></span>
+                                        <span class="discount-percent"><?= $this->__('Discount') ?> -25%</span>
+                                    </p>
+                                    <p class="special-price">
+                                        <span class="price-label"><?= $this->__('Special Price') ?></span>
+                                        <span class="price"><?= $_formatPrice(9.00) ?></span>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="actions">
+                                <button type="button" title="<?= $this->quoteEscape($this->__('Add to Cart')) ?>" class="button btn-cart"><?= $this->__('Add to Cart') ?></button>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <h3><?= $this->__('Product placeholders at different sizes') ?></h3>
+        <div class="theme-kit-preview__row">
+            <img src="<?= $this->quoteEscape($_placeholder) ?>" alt="<?= $this->quoteEscape($this->__('Placeholder 75px')) ?>" width="75" height="75">
+            <img src="<?= $this->quoteEscape($_placeholder) ?>" alt="<?= $this->quoteEscape($this->__('Placeholder 150px')) ?>" width="150" height="150">
+            <img src="<?= $this->quoteEscape($_placeholder) ?>" alt="<?= $this->quoteEscape($this->__('Placeholder 300px')) ?>" width="300" height="300">
+            <img src="<?= $this->quoteEscape($_placeholder) ?>" alt="<?= $this->quoteEscape($this->__('Placeholder 450px')) ?>" width="450" height="450">
+        </div>
+    </section>
+
+    <section id="options" class="theme-kit-preview__section" aria-labelledby="tk-options-title">
+        <h2 id="tk-options-title"><?= $this->__('Product options') ?></h2>
+
+        <h3><?= $this->__('Swatches') ?></h3>
+        <div class="theme-kit-preview__block">
+            <div class="product-view">
+                <dl class="product-options">
+                    <dt class="swatch-attr">
+                        <label id="tk-demo-color-label" class="required">
+                            <?= $this->__('Color') ?>:
+                            <span id="tk-demo-color-value" class="select-label"><?= $this->__('Black') ?></span>
+                        </label>
+                    </dt>
+                    <dd class="clearfix swatch-attr">
+                        <div class="input-box">
+                            <ul id="tk-demo-swatch-color" class="configurable-swatch-list clearfix">
+                                <li class="option-black">
+                                    <a href="#options" title="<?= $this->quoteEscape($this->__('Black')) ?>" class="swatch-link has-image selected" aria-label="<?= $this->quoteEscape($this->__('Black')) ?>">
+                                        <span class="swatch-label">
+                                            <img src="<?= $this->quoteEscape($_swatch('#111827')) ?>" alt="<?= $this->quoteEscape($this->__('Black')) ?>" width="44" height="44">
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="option-cream">
+                                    <a href="#options" title="<?= $this->quoteEscape($this->__('Cream')) ?>" class="swatch-link has-image" aria-label="<?= $this->quoteEscape($this->__('Cream')) ?>">
+                                        <span class="swatch-label">
+                                            <img src="<?= $this->quoteEscape($_swatch('#f5efe6')) ?>" alt="<?= $this->quoteEscape($this->__('Cream')) ?>" width="44" height="44">
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="option-olive">
+                                    <a href="#options" title="<?= $this->quoteEscape($this->__('Olive')) ?>" class="swatch-link has-image" aria-label="<?= $this->quoteEscape($this->__('Olive')) ?>">
+                                        <span class="swatch-label">
+                                            <img src="<?= $this->quoteEscape($_swatch('#6b7f5a')) ?>" alt="<?= $this->quoteEscape($this->__('Olive')) ?>" width="44" height="44">
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="option-grey not-available">
+                                    <a href="#options" title="<?= $this->quoteEscape($this->__('Grey (out of stock)')) ?>" class="swatch-link has-image not-available" aria-label="<?= $this->quoteEscape($this->__('Grey (out of stock)')) ?>">
+                                        <span class="swatch-label">
+                                            <img src="<?= $this->quoteEscape($_swatch('#9ca3af')) ?>" alt="<?= $this->quoteEscape($this->__('Grey')) ?>" width="44" height="44">
+                                        </span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </dd>
+                    <dt class="swatch-attr">
+                        <label id="tk-demo-size-label" class="required">
+                            <?= $this->__('Size') ?>:
+                            <span id="tk-demo-size-value" class="select-label"><?= $this->__('M') ?></span>
+                        </label>
+                    </dt>
+                    <dd class="clearfix swatch-attr">
+                        <div class="input-box">
+                            <ul id="tk-demo-swatch-size" class="configurable-swatch-list clearfix">
+                                <li class="option-s">
+                                    <a href="#options" class="swatch-link" title="S"><span class="swatch-label">S</span><span class="x">X</span></a>
+                                </li>
+                                <li class="option-m">
+                                    <a href="#options" class="swatch-link selected" title="M" aria-current="true"><span class="swatch-label">M</span><span class="x">X</span></a>
+                                </li>
+                                <li class="option-l">
+                                    <a href="#options" class="swatch-link" title="L"><span class="swatch-label">L</span><span class="x">X</span></a>
+                                </li>
+                                <li class="option-xl">
+                                    <a href="#options" class="swatch-link not-available" title="XL"><span class="swatch-label">XL</span><span class="x">X</span></a>
+                                </li>
+                            </ul>
+                        </div>
+                    </dd>
+                </dl>
+            </div>
+        </div>
+
+        <h3><?= $this->__('Tier prices') ?></h3>
+        <ul class="tier-prices product-pricing">
+            <li class="tier-price tier-0">
+                <?= $this->__('Buy %1$s for %2$s each', '5', $_formatPrice(8.00)) ?>
+                <?= $this->__('and') ?>
+                <strong class="benefit"><?= $this->__('save') ?> <span class="percent tier-0">10</span>%</strong>
+            </li>
+            <li class="tier-price tier-1">
+                <?= $this->__('Buy %1$s for %2$s each', '10', $_formatPrice(7.50)) ?>
+                <?= $this->__('and') ?>
+                <strong class="benefit"><?= $this->__('save') ?> <span class="percent tier-1">20</span>%</strong>
+            </li>
+            <li class="tier-price tier-2">
+                <?= $this->__('Buy %1$s for %2$s each', '20', $_formatPrice(6.90)) ?>
+                <?= $this->__('and') ?>
+                <strong class="benefit"><?= $this->__('save') ?> <span class="percent tier-2">30</span>%</strong>
+            </li>
+        </ul>
+    </section>
+
+    <section id="reviews" class="theme-kit-preview__section" aria-labelledby="tk-reviews-title">
+        <h2 id="tk-reviews-title"><?= $this->__('Reviews') ?></h2>
+
+        <h3><?= $this->__('Rating summary') ?></h3>
+        <div class="theme-kit-preview__stack">
+            <div class="ratings">
+                <?= $_ratingHelper->getStarsHtml(80) ?>
+                <p class="rating-links">
+                    <a href="#reviews"><?= $this->__('%d Review(s)', 2) ?></a>
+                </p>
+            </div>
+            <div class="ratings">
+                <?= $_ratingHelper->getStarsHtml(100) ?>
+                <p class="rating-links">
+                    <a href="#reviews"><?= $this->__('%d Review(s)', 12) ?></a>
+                </p>
+            </div>
+            <p class="no-rating"><a href="#reviews"><?= $this->__('Be the first to review this product') ?></a></p>
+        </div>
+
+        <h3><?= $this->__('Review cards') ?></h3>
+        <div class="box-collateral box-reviews" id="tk-demo-customer-reviews">
+            <div class="rv-header">
+                <span class="rv-count"><?= $this->__('%d Review(s)', 2) ?></span>
+                <button type="button" class="button"><?= $this->__('Write a Review') ?></button>
+            </div>
+            <div class="rv-list">
+                <article class="rv-card">
+                    <header class="rc-header">
+                        <div class="rc-author">
+                            <span class="rc-avatar"><?= $this->getIconSvg('user') ?></span>
+                            <div class="rc-meta">
+                                <span class="rc-name">Luca B.</span>
+                                <time class="rc-date"><?= $this->__('12 December 2026') ?></time>
+                            </div>
+                        </div>
+                        <div class="rc-rating">
+                            <?= $_ratingHelper->getStarsHtml(100) ?>
+                        </div>
+                    </header>
+                    <div class="rc-content">
+                        <h4 class="rc-title"><?= $this->__('Great quality, fast shipping') ?></h4>
+                        <p class="rc-text"><?= $this->__('The product matches the description and arrived earlier than expected.') ?></p>
+                    </div>
+                    <footer class="rc-footer">
+                        <div class="rc-ratings">
+                            <div class="rc-rating-item">
+                                <span class="rc-rating-label"><?= $this->__('Quality') ?></span>
+                                <?= $_ratingHelper->getStarsHtml(100) ?>
+                            </div>
+                            <div class="rc-rating-item">
+                                <span class="rc-rating-label"><?= $this->__('Value') ?></span>
+                                <?= $_ratingHelper->getStarsHtml(80) ?>
+                            </div>
+                        </div>
+                    </footer>
+                </article>
+                <article class="rv-card">
+                    <header class="rc-header">
+                        <div class="rc-author">
+                            <span class="rc-avatar"><?= $this->getIconSvg('user') ?></span>
+                            <div class="rc-meta">
+                                <span class="rc-name">Giulia R.</span>
+                                <time class="rc-date"><?= $this->__('3 December 2026') ?></time>
+                            </div>
+                        </div>
+                        <div class="rc-rating">
+                            <?= $_ratingHelper->getStarsHtml(60) ?>
+                        </div>
+                    </header>
+                    <div class="rc-content">
+                        <h4 class="rc-title"><?= $this->__('Good value') ?></h4>
+                        <p class="rc-text"><?= $this->__('Nice finish and packaging. The size runs slightly small.') ?></p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="orders" class="theme-kit-preview__section" aria-labelledby="tk-orders-title">
+        <h2 id="tk-orders-title"><?= $this->__('Orders') ?></h2>
+
+        <h3><?= $this->__('My Orders table') ?></h3>
+        <div class="theme-kit-preview__block">
+            <table class="data-table orders" id="tk-demo-my-orders-table">
+                <colgroup>
+                    <col width="1">
+                    <col width="1">
+                    <col>
+                    <col width="1">
+                    <col width="1">
+                    <col width="1">
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th class="number"><?= $this->__('Order #') ?></th>
+                        <th class="date"><?= $this->__('Date') ?></th>
+                        <th class="ship"><?= $this->__('Ship To') ?></th>
+                        <th class="total"><span class="nobr"><?= $this->__('Order Total') ?></span></th>
+                        <th class="status"><span class="nobr"><?= $this->__('Order Status') ?></span></th>
+                        <th class="view">&nbsp;</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="number">000000123</td>
+                        <td class="date"><span class="nobr"><?= $this->__('12 December 2026') ?></span></td>
+                        <td class="ship">Luca Bianchi</td>
+                        <td class="total"><?= $_formatPrice(89.00) ?></td>
+                        <td class="status"><em><?= $this->__('Complete') ?></em></td>
+                        <td class="a-center view">
+                            <span class="nobr">
+                                <a href="#orders"><?= $this->__('View') ?></a>
+                                <span class="separator">|</span>
+                                <form action="#" method="post" class="inline" onsubmit="return false;">
+                                    <button type="button" class="btn-link link-reorder"><?= $this->__('Reorder') ?></button>
+                                </form>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="number">000000124</td>
+                        <td class="date"><span class="nobr"><?= $this->__('14 December 2026') ?></span></td>
+                        <td class="ship">Luca Bianchi</td>
+                        <td class="total"><?= $_formatPrice(42.50) ?></td>
+                        <td class="status"><em><?= $this->__('Processing') ?></em></td>
+                        <td class="a-center view">
+                            <span class="nobr">
+                                <a href="#orders"><?= $this->__('View') ?></a>
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="menu" class="theme-kit-preview__section" aria-labelledby="tk-menu-title">
+        <h2 id="tk-menu-title"><?= $this->__('Main menu') ?></h2>
+
+        <h3><?= $this->__('Desktop dropdown menu') ?></h3>
+        <nav id="header-nav" class="skip-content" role="navigation" aria-label="<?= $this->quoteEscape($this->__('Main Navigation')) ?>">
+            <nav id="nav">
+                <ol class="nav-primary">
+                    <li class="level0 nav-1 level-top first parent" aria-haspopup="true" aria-expanded="false">
+                        <a href="#menu" class="level-top has-children"><?= $this->__('Shop') ?></a>
+                        <ul class="level0">
+                            <li class="level1 view-all">
+                                <a class="level1" href="#menu"><?= $this->__('View All') ?> <?= $this->__('Shop') ?></a>
+                            </li>
+                            <li class="level1 nav-1-1 first">
+                                <a class="level1" href="#menu"><?= $this->__('New arrivals') ?></a>
+                            </li>
+                            <li class="level1 nav-1-2 parent" aria-haspopup="true" aria-expanded="false">
+                                <a href="#menu" class="level1 has-children"><?= $this->__('Skin care') ?></a>
+                                <ul class="level1">
+                                    <li class="level2 nav-1-2-1 first">
+                                        <a class="level2" href="#menu"><?= $this->__('Cleansers') ?></a>
+                                    </li>
+                                    <li class="level2 nav-1-2-2">
+                                        <a class="level2" href="#menu"><?= $this->__('Moisturizers') ?></a>
+                                    </li>
+                                    <li class="level2 nav-1-2-3 last">
+                                        <a class="level2" href="#menu"><?= $this->__('Sun care') ?></a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="level1 nav-1-3">
+                                <a class="level1" href="#menu"><?= $this->__('Body care') ?></a>
+                            </li>
+                            <li class="level1 nav-1-4 last">
+                                <a class="level1" href="#menu"><?= $this->__('Gift sets') ?></a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="level0 nav-2 level-top">
+                        <a href="#menu" class="level-top"><?= $this->__('Brands') ?></a>
+                    </li>
+                    <li class="level0 nav-3 level-top last">
+                        <a href="#menu" class="level-top"><?= $this->__('Sale') ?></a>
+                    </li>
+                </ol>
+            </nav>
+        </nav>
+    </section>
+
+    <section id="editor" class="theme-kit-preview__section" aria-labelledby="tk-editor-title">
+        <h2 id="tk-editor-title"><?= $this->__('Editor components') ?></h2>
+
+        <h3><?= $this->__('Slideshow') ?></h3>
+        <div class="theme-kit-preview__block">
+            <div class="slideshow">
+                <ul>
+                    <li>
+                        <a href="#editor">
+                            <img src="<?= $this->quoteEscape($_slide($this->__('Slide 1'), '#e5e7eb')) ?>" alt="<?= $this->quoteEscape($this->__('Slide 1')) ?>" width="1200" height="420">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#editor">
+                            <img src="<?= $this->quoteEscape($_slide($this->__('Slide 2'), '#d1d5db')) ?>" alt="<?= $this->quoteEscape($this->__('Slide 2')) ?>" width="1200" height="420">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#editor">
+                            <img src="<?= $this->quoteEscape($_slide($this->__('Slide 3'), '#e5e7eb')) ?>" alt="<?= $this->quoteEscape($this->__('Slide 3')) ?>" width="1200" height="420">
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <h3><?= $this->__('Product carousel') ?></h3>
+        <div class="theme-kit-preview__block">
+            <div class="widget widget-products-list">
+                <div class="widget-title">
+                    <h2><?= $this->__('Featured products') ?></h2>
+                </div>
+                <div class="widget-products products-carousel">
+                    <button type="button" class="products-carousel-prev" aria-label="<?= $this->quoteEscape($this->__('Previous products')) ?>">
+                        <?= $this->getIconSvg('chevron-left') ?>
+                    </button>
+                    <button type="button" class="products-carousel-next" aria-label="<?= $this->quoteEscape($this->__('Next products')) ?>">
+                        <?= $this->getIconSvg('chevron-right') ?>
+                    </button>
+                    <ul class="products-grid products-grid--carousel products-grid--max-4-col-widget">
+                        <?php foreach ($_carouselProducts as $_index => $_product): ?>
+                            <?php $_ratingPercent = 100 - (($_index % 3) * 20); ?>
+                            <?php $_reviewCount = ($_index % 5) + 1; ?>
+                            <li class="item">
+                                <div>
+                                    <a href="#commerce" class="product-image" title="<?= $this->quoteEscape($_product['name']) ?>">
+                                        <img src="<?= $this->quoteEscape($_placeholder) ?>" alt="<?= $this->quoteEscape($_product['name']) ?>" width="200" height="200">
+                                    </a>
+                                    <ul>
+                                        <li>
+                                            <a href="#editor" class="link-wishlist" title="<?= $this->quoteEscape($this->__('Add to Wishlist')) ?>">
+                                                <?= $this->getIconSvg('heart') ?>
+                                                <?= $this->__('Add to Wishlist') ?>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#editor" title="<?= $this->quoteEscape($this->__('Add to Compare')) ?>">
+                                                <?= $this->getIconSvg('scale') ?>
+                                                <?= $this->__('Add to Compare') ?>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="product-info">
+                                    <h3 class="product-name"><a href="#commerce" title="<?= $this->quoteEscape($_product['name']) ?>"><?= $this->escapeHtml($_product['name']) ?></a></h3>
+                                    <?php if ($_index % 2 === 0): ?>
+                                        <div class="ratings">
+                                            <?= $_ratingHelper->getStarsHtml($_ratingPercent) ?>
+                                            <span class="amount"><a href="#reviews"><?= $this->__('%d Review(s)', $_reviewCount) ?></a></span>
+                                        </div>
+                                    <?php endif ?>
+                                    <div class="price-box">
+                                        <?php if (isset($_product['old_price'])): ?>
+                                            <p class="old-price">
+                                                <span class="price-label"><?= $this->__('Regular Price:') ?></span>
+                                                <span class="price"><?= $_formatPrice($_product['old_price']) ?></span>
+                                                <?php if (isset($_product['discount'])): ?>
+                                                    <span class="discount-percent"><?= $this->__('Discount') ?> -<?= (int) $_product['discount'] ?>%</span>
+                                                <?php endif ?>
+                                            </p>
+                                            <p class="special-price">
+                                                <span class="price-label"><?= $this->__('Special Price') ?></span>
+                                                <span class="price"><?= $_formatPrice($_product['price']) ?></span>
+                                            </p>
+                                        <?php else: ?>
+                                            <span class="regular-price"><?= $_coreHelper->formatPrice($_product['price'], true) ?></span>
+                                        <?php endif ?>
+                                    </div>
+                                </div>
+                                <div class="actions">
+                                    <button type="button" title="<?= $this->quoteEscape($this->__('Add to Cart')) ?>" class="button btn-cart"><?= $this->__('Add to Cart') ?></button>
+                                </div>
+                            </li>
+                        <?php endforeach ?>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <h3><?= $this->__('FAQ / accordion') ?></h3>
+        <div class="theme-kit-preview__block" data-type="maho-accordion">
+            <details open>
+                <summary><?= $this->__('How long does shipping take?') ?></summary>
+                <div data-type="detailsContent">
+                    <p><?= $this->__('Orders are delivered within 3 to 5 business days.') ?></p>
+                </div>
+            </details>
+            <details>
+                <summary><?= $this->__('Can I return an item?') ?></summary>
+                <div data-type="detailsContent">
+                    <p><?= $this->__('Returns are accepted within 30 days of delivery.') ?></p>
+                </div>
+            </details>
+            <details>
+                <summary><?= $this->__('Which payment methods are supported?') ?></summary>
+                <div data-type="detailsContent">
+                    <p><?= $this->__('Credit cards, bank transfer and the enabled digital wallets.') ?></p>
+                </div>
+            </details>
+        </div>
+
+        <h3><?= $this->__('Tabs (accordion group turned into tabs by app.js)') ?></h3>
+        <div class="theme-kit-preview__block" data-type="maho-accordion" data-style="tabs">
+            <details open>
+                <summary><?= $this->__('Description') ?></summary>
+                <div data-type="detailsContent">
+                    <p><?= $this->__('The content of the first tab panel.') ?></p>
+                </div>
+            </details>
+            <details>
+                <summary><?= $this->__('Shipping') ?></summary>
+                <div data-type="detailsContent">
+                    <p><?= $this->__('The content of the second tab panel.') ?></p>
+                </div>
+            </details>
+            <details>
+                <summary><?= $this->__('Returns') ?></summary>
+                <div data-type="detailsContent">
+                    <p><?= $this->__('The content of the third tab panel.') ?></p>
+                </div>
+            </details>
+        </div>
+
+        <h3><?= $this->__('Columns') ?></h3>
+        <div data-type="maho-columns" data-preset="2-equal" data-gap="medium" data-style="cards">
+            <div data-type="maho-column">
+                <p><strong><?= $this->__('First column') ?></strong></p>
+                <p><?= $this->__('A column cell rendered with the editor columns component.') ?></p>
+            </div>
+            <div data-type="maho-column">
+                <p><strong><?= $this->__('Second column') ?></strong></p>
+                <p><?= $this->__('These cards use the shared column gap and radius tokens.') ?></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="navigation" class="theme-kit-preview__section" aria-labelledby="tk-navigation-title">
+        <h2 id="tk-navigation-title"><?= $this->__('Navigation') ?></h2>
+
+        <h3><?= $this->__('Breadcrumbs (core breadcrumbs block)') ?></h3>
+        <div class="theme-kit-preview__block">
+            <div class="product-view">
+                <div class="product-breadcrumbs">
+                    <?= $this->getBreadcrumbsPreviewHtml() ?>
+                </div>
+            </div>
+        </div>
+
+        <h3><?= $this->__('Pagination (core pager block)') ?></h3>
+        <div class="theme-kit-preview__block">
+            <?= $this->getPagerPreviewHtml() ?>
+        </div>
+    </section>
+</div>

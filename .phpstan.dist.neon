@@ -24,10 +24,9 @@ parameters:
         - php
         - phtml
 
-    # The kit (and the theme package generated from it) carries the CLI
-    # utilities in lib/. A generated theme that also ships app/ code adds it
-    # to this list.
+    # Developer module: CLI utilities in lib/, preview controller in app/.
     paths:
+        - app
         - lib
 
     excludePaths:

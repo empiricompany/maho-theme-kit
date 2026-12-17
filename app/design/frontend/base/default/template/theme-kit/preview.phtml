@@ -20,6 +20,7 @@ $_coreHelper = Mage::helper('core');
 $_ratingHelper = Mage::helper('rating');
 $_formatPrice = static fn(float $amount): string => (string) $_coreHelper->formatPrice($amount, false);
 $_store = Mage::app()->getStore();
+$_storeCode = $_store?->getCode() ?? '';
 $_design = Mage::getDesign();
 $_placeholder = Mage::getDesign()->getSkinUrl('images/catalog/product/placeholder.svg');
 $_swatch = static function (string $fill): string {
@@ -60,7 +61,7 @@ $_carouselProducts = [
         <p>
             <?= $this->__('Developer preview rendered with the active theme classes, outside header, footer and CMS content wrapper.') ?>
             <br>
-            <strong><?= $this->__('Store') ?>:</strong> <?= $this->escapeHtml($_store->getCode()) ?>
+            <strong><?= $this->__('Store') ?>:</strong> <?= $this->escapeHtml($_storeCode) ?>
             |
             <strong><?= $this->__('Theme') ?>:</strong> <?= $this->escapeHtml($_design->getPackageName() . '/' . $_design->getTheme('skin')) ?>
         </p>

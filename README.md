@@ -12,23 +12,31 @@ in the project's `require-dev`: it provides the `--pack` build extension and a
 developer preview page of the storefront UI elements, and it is meant to be
 absent from production installs (`composer install --no-dev`).
 
-It is no longer a template repository to clone for new themes: the theme
-package contains only design and assets.
-
 ## Install
 
-In the project that develops the theme, with a path repository for local
-checkouts:
+Install the package as a development dependency of the project that develops
+the theme:
 
 ```bash
-composer require --dev empiricompany/maho-theme-kit:@dev
+composer require --dev empiricompany/maho-theme-kit
 ./maho cache:flush
 ```
 
-## Local development with localdev
+## `dev:frontend:theme:build --pack`
 
-Keep the repository under `localdev/` and let Composer symlink it into
-`vendor/`. Add the path repository to the project's `composer.json`:
+The module re-registers the **core** `dev:frontend:theme:build` command (the
+package command is discovered after the core ones, so Symfony replaces it) and
+adds a `--pack` flag. Without `--pack`, the behaviour is identical to the core.
+
+### Theme development with localdev
+
+If you develop your theme as a Composer package, keep its git repository under
+`localdev/<theme-package>` and let Composer symlink it into `vendor/`.
+`maho-theme-kit` itself is not cloned into `localdev/`: install it once as a
+dev dependency (see [Install](#install)).
+
+Tell Composer that `localdev/` contains packages, in the project's
+`composer.json`:
 
 ```json
 {
@@ -45,41 +53,98 @@ Keep the repository under `localdev/` and let Composer symlink it into
 }
 ```
 
-Path repositories do not expose tagged versions, so require the package as
-`@dev`:
+Clone your theme repository there, or initialize a new one, and require it as
+`@dev`, since path repositories do not expose tagged versions:
 
 ```bash
-git clone <repository-url> localdev/<package>
-composer require --dev empiricompany/maho-theme-kit:@dev
+git clone <theme-repository-url> localdev/<theme-package>
+
+# or start a new theme package
+mkdir -p localdev/<theme-package>
+git -C localdev/<theme-package> init
 ```
 
-Or add `"empiricompany/maho-theme-kit": "@dev"` under `require-dev` and update
-only that package with `composer update empiricompany/maho-theme-kit`.
+```bash
+composer require <vendor>/<theme-package>:@dev
+```
 
-PHP classes, layout and templates are read live through the symlink. After
-changing PHP attributes run `composer dump-autoload`; after renaming blocks,
-layout handles or config aliases run `./maho cache:flush`. Assets under
-`public/`, `skin/` and `js/` are copied into the project, not symlinked: after
-changing them run `composer update empiricompany/maho-theme-kit` to republish
-the package.
+A theme package keeps design and published assets like this:
 
-For themes, the `--pack` extension copies the built assets from the project
-back into the theme package, pruning removed files. Work on the published copy
-in the project and pack before committing:
+```
+localdev/<theme-package>/
+├── app/design/frontend/<vendor>/<theme>/   # templates, layout, theme.xml
+├── public/
+│   └── skin/frontend/<vendor>/<theme>/
+│       ├── css/styles.css                   # built bundle, committed
+│       ├── images/
+│       ├── js/
+│       └── src/                             # Tailwind sources
+├── composer.json
+└── README.md
+```
+
+The theme's design, layout and templates are served live through the symlink.
+Theme assets under `public/**`, `skin/**` and `js/**` are copied into the
+project, so develop them in the published copy (the project's
+`public/skin/frontend/<vendor>/<theme>/`) and run the build with `--pack` to
+copy the minified result back into `localdev/<theme-package>/public/`:
 
 ```bash
 # minified build to commit
-./maho dev:frontend:theme:build --theme <package>/<theme> --pack
+./maho dev:frontend:theme:build --theme <vendor>/<theme> --pack
 
-# rebuild and copy into the package on every change
-./maho dev:frontend:theme:build --theme <package>/<theme> --watch --pack
+# rebuild and pack on every change
+./maho dev:frontend:theme:build --theme <vendor>/<theme> --watch --pack
 ```
 
-`composer install`/`update` overwrites the project copy of the package assets:
-run `--pack` before Composer, or do not run Composer while there are unpacked
-changes.
+`--pack` copies the built files back into the package and prunes removed ones.
+Run it before `composer install`/`update` (which overwrite the project copy of
+the assets) and commit the minified build. After renaming blocks, layout
+handles or config aliases run `./maho cache:flush`; after changing registration
+attributes run `composer dump-autoload`.
+
+| Option | Effect |
+|---|---|
+| `--pack` | after the build (or after **every** rebuild with `--watch`) copy the published assets back into the package and prune the removed files |
+| `--theme <pkg>/<theme>` | limit the build to one theme |
+| `--watch` | rebuild on change |
+| `--map` | inline source map |
+| `--no-content` | do not compile the classes of the content into the copy that the store serves |
+
+`--no-content` is forwarded only when the installed Maho declares it, that is
+when its `dev:frontend:theme:build` also runs the content build. On an older
+Maho the command has nothing to skip, so the option is accepted and prints a
+line that it has no effect.
+
+The copy prints **every file** it copies or removes, with its **real destination**
+inside the package:
+
+```
+ copied   localdev/<package>/public/skin/frontend/<package-name>/<theme>/css/styles.css
+ removed  localdev/<package>/public/skin/frontend/<package-name>/<theme>/src/unused.css
+
+ [OK] Packed: 1 file(s) copied, 1 removed.
+```
+
+A package installed as a **vendor copy** (a distribution under `vendor/`, not a
+development checkout) is **skipped**: packing into `vendor/` would be pointless,
+since the next `composer install/update` rebuilds it.
+
+It covers every directory the Maho composer plugin publishes for the theme
+leaf: `public/skin/frontend/<pkg>/<theme>` and `public/js/frontend/<pkg>/<theme>`
+(from `public/**`, `skin/**` and `js/**`).
+
+> Symlinking the assets (instead of developing in `public/`) is deliberately not
+> used: Tailwind v4's `--watch` watches realpaths but matches against the paths
+> as given, so a symlinked theme rebuilds without reflecting changes; and passing
+> the realpath as input breaks the relative `@import` of the `base/default`
+> engine. Editing the published, real directory keeps both working.
 
 ## UI preview page
+
+The preview page works with any theme installation (localdev symlink, path
+repository, vendor copy or Packagist): the theme does not need to be developed
+in `localdev/`. Installing this module as a dev dependency is enough.
 
 The module registers a single-store view route, available on every store view
 at:
@@ -129,71 +194,6 @@ images to GitHub and replace each placeholder URL with the uploaded image URL.
 
 <!-- Upload preview-default-editor.png -->
 <img width="1425" height="2028" alt="preview-default-editor" src="https://github.com/user-attachments/assets/165f1c52-2726-4c4b-8935-2a3df563fde5" />
-
-## `dev:frontend:theme:build --pack`
-
-The module re-registers the **core** `dev:frontend:theme:build` command (the
-package command is discovered after the core ones, so Symfony replaces it) and
-adds a `--pack` flag. Without `--pack`, the behaviour is identical to the core.
-This is the only copy of the extension: theme packages no longer ship
-`lib/MahoCLI/Commands` (the old copied mode is deprecated).
-
-| Option | Effect |
-|---|---|
-| `--pack` | after the build (or after **every** rebuild with `--watch`) copy the published assets back into the package and prune the removed files |
-| `--theme <pkg>/<theme>` | limit the build to one theme |
-| `--watch` | rebuild on change |
-| `--map` | inline source map |
-| `--no-content` | do not compile the classes of the content into the copy that the store serves |
-
-`--no-content` is forwarded only when the installed Maho declares it, that is
-when its `dev:frontend:theme:build` also runs the content build. On an older
-Maho the command has nothing to skip, so the option is accepted and prints a
-line that it has no effect.
-
-The copy prints **every file** it copies or removes, with its **real destination**
-inside the package:
-
-```
- copied   localdev/<package>/public/skin/frontend/<package-name>/<theme>/css/styles.css
- removed  localdev/<package>/public/skin/frontend/<package-name>/<theme>/src/old.css
-
- [OK] Packed: 1 file(s) copied, 1 removed.
-```
-
-A package installed as a **vendor copy** (a distribution under `vendor/`, not a
-development checkout) is **skipped**: packing into `vendor/` would be pointless,
-since the next `composer install/update` rebuilds it.
-
-It covers every directory the Maho composer plugin publishes for the theme
-leaf: `public/skin/frontend/<pkg>/<theme>` and `public/js/frontend/<pkg>/<theme>`
-(from `public/**`, `skin/**` and `js/**`).
-
-> Symlinking the assets (instead of developing in `public/`) is deliberately not
-> used: Tailwind v4's `--watch` watches realpaths but matches against the paths
-> as given, so a symlinked theme rebuilds without reflecting changes; and passing
-> the realpath as input breaks the relative `@import` of the `base/default`
-> engine. Editing the published, real directory keeps both working.
-
-## Structure
-
-```
-maho-theme-kit/
-├── app/
-│   ├── etc/modules/Empiricompany_ThemeKit.xml
-│   └── code/community/Empiricompany/ThemeKit/
-│       ├── etc/config.xml
-│       ├── Block/Preview.php                   # real messages/breadcrumbs/pager blocks
-│       └── controllers/PreviewController.php   # GET /theme-kit-dev
-├── app/design/frontend/base/default/
-│   ├── layout/theme_kit_dev.xml                # empty page layout, adds preview CSS
-│   └── template/theme-kit/preview.phtml        # base theme + editor samples
-├── skin/frontend/base/default/css/
-│   └── theme-kit-preview.css                   # layout shell only (rows/spacing)
-└── lib/MahoCLI/Commands/
-    ├── ThemeBuildPack.php                      # dev:frontend:theme:build + --pack
-    └── ThemeAssetsTrait.php
-```
 
 ## Tooling
 

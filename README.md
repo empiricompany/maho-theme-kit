@@ -1,3 +1,7 @@
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/empiricompany/maho-theme-kit.svg)](https://packagist.org/packages/empiricompany/maho-theme-kit)
+[![Total Downloads](https://img.shields.io/packagist/dt/empiricompany/maho-theme-kit.svg)](https://packagist.org/packages/empiricompany/maho-theme-kit)
+[![License](https://img.shields.io/packagist/l/empiricompany/maho-theme-kit.svg)](LICENSE.txt)
+
 # Maho Theme Kit
 
 Development module for Maho storefront themes (`type: maho-module`). Install it

@@ -178,42 +178,34 @@ image URL.
 <table>
     <tr>
         <td width="50%" valign="top">
-            <!-- Upload preview-default-fr-overview.png -->
-            <img src="REPLACE_WITH_OVERVIEW_IMAGE_URL" alt="Theme Kit preview: overview">
+            <img width="1425" height="1742" alt="preview-default-fr-overview" src="https://github.com/user-attachments/assets/eb147729-d7e7-451e-b54e-bc8b06cc29bb" />
         </td>
         <td width="50%" valign="top">
-            <!-- Upload preview-default-fr-cart.png -->
-            <img src="REPLACE_WITH_CART_IMAGE_URL" alt="Theme Kit preview: cart">
+            <img width="1425" height="975" alt="preview-default-fr-cart" src="https://github.com/user-attachments/assets/6fe560fe-3e9d-4b89-a6a8-b5dadf7271b5" />
         </td>
     </tr>
     <tr>
         <td width="50%" valign="top">
-            <!-- Upload preview-default-fr-forms.png -->
-            <img src="REPLACE_WITH_FORMS_IMAGE_URL" alt="Theme Kit preview: forms">
+            <img width="1425" height="1074" alt="preview-default-fr-forms" src="https://github.com/user-attachments/assets/42cbe643-3d60-47cc-ba6c-fd612d4fd695" />
         </td>
         <td width="50%" valign="top">
-            <!-- Upload preview-default-fr-alerts.png -->
-            <img src="REPLACE_WITH_ALERTS_IMAGE_URL" alt="Theme Kit preview: alerts">
+            <img width="1425" height="1020" alt="preview-default-fr-alerts" src="https://github.com/user-attachments/assets/915e2861-f40b-4954-abd6-42c385034804" />
         </td>
     </tr>
     <tr>
         <td width="50%" valign="top">
-            <!-- Upload preview-default-fr-commerce.png -->
-            <img src="REPLACE_WITH_COMMERCE_IMAGE_URL" alt="Theme Kit preview: commerce">
+           <img width="1425" height="1285" alt="preview-default-fr-commerce" src="https://github.com/user-attachments/assets/280bf45d-1832-4b73-ba26-8ccb5dc29343" />
         </td>
         <td width="50%" valign="top">
-            <!-- Upload preview-default-fr-product.png -->
-            <img src="REPLACE_WITH_PRODUCT_IMAGE_URL" alt="Theme Kit preview: product options, reviews and orders">
+            <img width="1425" height="1453" alt="preview-default-fr-product" src="https://github.com/user-attachments/assets/2e963a68-40ce-48c9-ac33-1dad43530ccb" />
         </td>
     </tr>
     <tr>
         <td width="50%" valign="top">
-            <!-- Upload preview-default-fr-editor.png -->
-            <img src="REPLACE_WITH_EDITOR_IMAGE_URL" alt="Theme Kit preview: editor components">
+           <img width="1425" height="1765" alt="preview-default-fr-editor" src="https://github.com/user-attachments/assets/7c04c855-ade8-4def-8220-1bf1dc3c65ee" />
         </td>
         <td width="50%" valign="top">
-            <!-- Upload preview-default-fr-navigation.png -->
-            <img src="REPLACE_WITH_NAVIGATION_IMAGE_URL" alt="Theme Kit preview: navigation">
+           <img width="1425" height="242" alt="preview-default-fr-navigation" src="https://github.com/user-attachments/assets/d4502304-807c-4779-81f4-e8592aef84a0" />
         </td>
     </tr>
 </table>

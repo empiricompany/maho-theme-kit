@@ -43,6 +43,32 @@ organizes spacing and rows; component styling and tokens come from the theme.
 - **Production:** with the package absent (`--no-dev`) the route, controller and
   layout update do not exist.
 
+### Preview images
+
+Screenshots of `/default/theme-kit-dev` with the default theme. Upload the
+images to GitHub and replace each placeholder URL with the uploaded image URL.
+
+<!-- Upload preview-default-overview.png -->
+![Theme Kit preview: overview](REPLACE_WITH_OVERVIEW_IMAGE_URL)
+
+<!-- Upload preview-default-cart.png -->
+![Theme Kit preview: cart](REPLACE_WITH_CART_IMAGE_URL)
+
+<!-- Upload preview-default-forms.png -->
+![Theme Kit preview: forms](REPLACE_WITH_FORMS_IMAGE_URL)
+
+<!-- Upload preview-default-alerts.png -->
+![Theme Kit preview: alerts](REPLACE_WITH_ALERTS_IMAGE_URL)
+
+<!-- Upload preview-default-commerce.png -->
+![Theme Kit preview: commerce](REPLACE_WITH_COMMERCE_IMAGE_URL)
+
+<!-- Upload preview-default-product.png -->
+![Theme Kit preview: product options, reviews and orders](REPLACE_WITH_PRODUCT_IMAGE_URL)
+
+<!-- Upload preview-default-editor.png -->
+![Theme Kit preview: editor components](REPLACE_WITH_EDITOR_IMAGE_URL)
+
 ## `dev:frontend:theme:build --pack`
 
 The module re-registers the **core** `dev:frontend:theme:build` command (the

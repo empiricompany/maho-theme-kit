@@ -6,7 +6,7 @@ SPDX-License-Identifier: OSL-3.0
 <config>
     <modules>
         <Empiricompany_ThemeKit>
-            <version>1.0.0</version>
+            <version>1.0.1</version>
         </Empiricompany_ThemeKit>
     </modules>
 

@@ -19,8 +19,9 @@ $_coreHelper = Mage::helper('core');
 /** @var Mage_Rating_Helper_Data $_ratingHelper */
 $_ratingHelper = Mage::helper('rating');
 $_formatPrice = static fn(float $amount): string => (string) $_coreHelper->formatPrice($amount, false);
+/** @var Mage_Core_Model_Store $_store */
 $_store = Mage::app()->getStore();
-$_storeCode = $_store?->getCode() ?? '';
+$_storeCode = $_store->getCode();
 $_design = Mage::getDesign();
 $_placeholder = Mage::getDesign()->getSkinUrl('images/catalog/product/placeholder.svg');
 $_swatch = static function (string $fill): string {

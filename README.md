@@ -22,8 +22,62 @@ checkouts:
 
 ```bash
 composer require --dev empiricompany/maho-theme-kit:@dev
-./vendor/bin/harbor maho cache:flush
+./maho cache:flush
 ```
+
+## Local development with localdev
+
+Keep the repository under `localdev/` and let Composer symlink it into
+`vendor/`. Add the path repository to the project's `composer.json`:
+
+```json
+{
+    "repositories": [
+        {
+            "type": "path",
+            "url": "./localdev/*",
+            "options": {
+                "symlink": true
+            },
+            "canonical": true
+        }
+    ]
+}
+```
+
+Path repositories do not expose tagged versions, so require the package as
+`@dev`:
+
+```bash
+git clone <repository-url> localdev/<package>
+composer require --dev empiricompany/maho-theme-kit:@dev
+```
+
+Or add `"empiricompany/maho-theme-kit": "@dev"` under `require-dev` and update
+only that package with `composer update empiricompany/maho-theme-kit`.
+
+PHP classes, layout and templates are read live through the symlink. After
+changing PHP attributes run `composer dump-autoload`; after renaming blocks,
+layout handles or config aliases run `./maho cache:flush`. Assets under
+`public/`, `skin/` and `js/` are copied into the project, not symlinked: after
+changing them run `composer update empiricompany/maho-theme-kit` to republish
+the package.
+
+For themes, the `--pack` extension copies the built assets from the project
+back into the theme package, pruning removed files. Work on the published copy
+in the project and pack before committing:
+
+```bash
+# minified build to commit
+./maho dev:frontend:theme:build --theme <package>/<theme> --pack
+
+# rebuild and copy into the package on every change
+./maho dev:frontend:theme:build --theme <package>/<theme> --watch --pack
+```
+
+`composer install`/`update` overwrites the project copy of the package assets:
+run `--pack` before Composer, or do not run Composer while there are unpacked
+changes.
 
 ## UI preview page
 
@@ -101,8 +155,8 @@ The copy prints **every file** it copies or removes, with its **real destination
 inside the package:
 
 ```
- copied   localdev/maho-lightclean-theme/public/skin/frontend/lightclean/default/css/styles.css
- removed  localdev/maho-lightclean-theme/public/skin/frontend/lightclean/default/src/old.css
+ copied   localdev/<package>/public/skin/frontend/<package-name>/<theme>/css/styles.css
+ removed  localdev/<package>/public/skin/frontend/<package-name>/<theme>/src/old.css
 
  [OK] Packed: 1 file(s) copied, 1 removed.
 ```
@@ -151,7 +205,7 @@ The standard Maho package gates:
 - **Composer validate**, **PHP/XML syntax**, **line endings** — on CI
 
 ```bash
-./vendor/bin/harbor composer --working-dir=localdev/maho-theme-kit check
+composer --working-dir=localdev/maho-theme-kit check
 ```
 
 ## Requirements

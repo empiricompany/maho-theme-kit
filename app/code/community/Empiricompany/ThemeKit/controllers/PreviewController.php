@@ -38,6 +38,7 @@ class Empiricompany_ThemeKit_PreviewController extends Mage_Core_Controller_Fron
             $head->setDescription($this->__('UI elements preview rendered with the active storefront theme.'));
             $head->setKeywords($this->__('theme, ui, preview'));
             $head->setRobots('noindex, nofollow');
+            $head->setData('hreflang', ['']);
         }
 
         $this->renderLayout();
